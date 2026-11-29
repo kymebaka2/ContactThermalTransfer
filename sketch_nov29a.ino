@@ -1,12 +1,19 @@
+const short ledpin = 2;
+const short cooldown = 1000;
+unsigned long old_time = 0;
+bool blinked = false;
 void setup() {
-  pinMode(2,OUTPUT);
+  pinMode(ledpin,OUTPUT);
 
 }
 
 void loop() {
-  digitalWrite(2, HIGH);
-  delay(1000);
-  digitalWrite(2, LOW);
-  delay(1000);
+  unsigned long timer = millis();
+  if(timer - old_time >= cooldown){
+    blinked = !blinked;
+    old_time = timer;
+  }
+  digitalWrite(ledpin, blinked);
+
 
 }
